@@ -22,6 +22,16 @@ add_action(
 
 		register_block_type( get_theme_file_path( 'blocks/stats' ) );
 		register_block_type( get_theme_file_path( 'blocks/slider' ) );
+
+		// روتیتر خبر (فیلد istt_pretitle) برای پاراگراف‌های داخل Query Loop.
+		register_block_bindings_source(
+			'istt/pretitle',
+			array(
+				'label'              => __( 'روتیتر خبر', 'istt' ),
+				'uses_context'       => array( 'postId' ),
+				'get_value_callback' => fn( $args, $block ) => esc_html( (string) get_post_meta( (int) ( $block->context['postId'] ?? 0 ), 'istt_pretitle', true ) ),
+			)
+		);
 	}
 );
 

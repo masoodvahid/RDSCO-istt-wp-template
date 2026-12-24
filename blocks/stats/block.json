@@ -9,6 +9,10 @@
 	"textdomain": "istt",
 	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
 	"attributes": { "align": { "type": "string", "default": "wide" } },
+	"styles": [
+		{ "name": "default", "label": "جدولی", "isDefault": true },
+		{ "name": "istt-orbit", "label": "دور تصویر" }
+	],
 	"editorScript": "istt-blocks-editor",
 	"style": "file:./style.css",
 	"render": "file:./render.php"

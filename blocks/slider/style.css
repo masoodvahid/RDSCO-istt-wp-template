@@ -1,7 +1,9 @@
 .wp-block-istt-slider {
 	position: relative;
+	box-sizing: border-box;
 	overflow: hidden;
-	border-radius: 20px;
+	border: 3px solid #c1c1c1;
+	border-radius: 25px;
 }
 
 .wp-block-istt-slider__track {
@@ -22,29 +24,44 @@
 .wp-block-istt-slider__slide img {
 	display: block;
 	width: 100%;
-	height: clamp(22rem, 48vw, 36rem);
+	height: clamp(26rem, 42vw, 34rem);
 	object-fit: cover;
+}
+
+.wp-block-istt-slider__slide::after {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(rgb(42 42 42 / 55%), rgb(42 42 42 / 10%));
+	content: "";
 }
 
 .wp-block-istt-slider__text {
 	position: absolute;
-	inset: auto 0 0;
-	padding: 5rem clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
-	background: linear-gradient(transparent, rgb(3 20 45 / 80%));
+	inset-block: 0;
+	inset-inline-end: 0;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.75rem;
+	width: min(100%, 43rem);
+	padding: clamp(1.75rem, 4vw, 3.25rem);
+	text-align: end;
 }
 
-.wp-block-istt-slider__text strong {
-	display: block;
-	max-width: 20ch;
-	font-size: clamp(1.75rem, 1rem + 3vw, 3.25rem);
-	font-weight: 900;
-	line-height: 1.4;
+.wp-block-istt-slider__title {
+	margin: 0;
+	color: #76edf8;
+	font-size: clamp(2.25rem, 1rem + 4.2vw, 4.25rem);
+	font-weight: 700;
+	line-height: 1.15;
 }
 
 .wp-block-istt-slider__nav {
 	position: absolute;
 	inset-block-end: 1.25rem;
-	inset-inline-end: 1.25rem;
+	inset-inline-start: 1.25rem;
+	z-index: 2;
 	display: flex;
 	gap: 0.5rem;
 }
@@ -64,4 +81,15 @@
 	place-items: center;
 	padding: 0;
 	cursor: pointer;
+}
+
+@media (max-width: 600px) {
+	.wp-block-istt-slider__slide img {
+		height: 33rem;
+	}
+
+	.wp-block-istt-slider__text {
+		justify-content: start;
+		padding-block-start: 3rem;
+	}
 }

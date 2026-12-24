@@ -8,7 +8,10 @@
 	"description": "اسلایدهای فعال را از «تنظیمات سایت» می‌خواند.",
 	"textdomain": "istt",
 	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
-	"attributes": { "align": { "type": "string", "default": "wide" } },
+	"attributes": {
+		"align": { "type": "string", "default": "wide" },
+		"pageTitle": { "type": "boolean", "default": false }
+	},
 	"editorScript": "istt-blocks-editor",
 	"viewScript": "file:./view.js",
 	"style": "file:./style.css",

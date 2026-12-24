@@ -14,6 +14,7 @@ add_action(
 			return;
 		}
 		wp_enqueue_style( 'istt-content', get_theme_file_uri( 'assets/css/content.css' ), array(), ISTT_VERSION );
+		wp_enqueue_style( 'istt-sections', get_theme_file_uri( 'assets/css/sections.css' ), array( 'istt-content' ), ISTT_VERSION );
 		wp_enqueue_style( 'istt-theme', get_theme_file_uri( 'assets/css/theme.css' ), array( 'istt-content' ), ISTT_VERSION );
 		wp_enqueue_script(
 			'istt-theme',
@@ -26,6 +27,29 @@ add_action(
 			)
 		);
 	}
+);
+
+/** اسکریپت پنل شبکه‌ها و گردونه خبر فقط در صفحه‌ای می‌آید که یکی از این دو بخش را دارد. */
+add_filter(
+	'render_block',
+	function ( $html, $block ) {
+		if ( preg_match( '/\bistt-(networks|news-carousel)(\s|$)/', $block['attrs']['className'] ?? '' ) && istt_is_native() ) {
+			wp_enqueue_script(
+				'istt-sections',
+				get_theme_file_uri( 'assets/js/sections.js' ),
+				array(),
+				ISTT_VERSION,
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => true,
+				)
+			);
+		}
+
+		return $html;
+	},
+	10,
+	2
 );
 
 /**

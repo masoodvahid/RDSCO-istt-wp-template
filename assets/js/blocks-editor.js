@@ -5,7 +5,7 @@
 
 	[ 'istt/stats', 'istt/slider' ].forEach( ( name ) => {
 		blocks.registerBlockType( name, {
-			edit: ( { attributes } ) =>
+			edit: ( { attributes, setAttributes } ) =>
 				el(
 					'div',
 					blockEditor.useBlockProps( { className: 'istt-block-preview' } ),
@@ -15,7 +15,14 @@
 						el(
 							components.PanelBody,
 							{ title: 'منبع داده' },
-							el( components.ExternalLink, { href: window.isttBlocks.settingsUrl }, 'ویرایش در تنظیمات سایت' )
+							el( components.ExternalLink, { href: window.isttBlocks.settingsUrl }, 'ویرایش در تنظیمات سایت' ),
+							'istt/slider' === name &&
+								el( components.ToggleControl, {
+									label: 'عنوان اسلاید اول، عنوان اصلی صفحه (H1) باشد',
+									help: 'فقط در صفحه‌هایی که عنوان دیگری ندارند، مثل صفحه اصلی.',
+									checked: attributes.pageTitle,
+									onChange: ( pageTitle ) => setAttributes( { pageTitle } ),
+								} )
 						)
 					),
 					el( components.Disabled, null, el( ServerSideRender, { block: name, attributes } ) )

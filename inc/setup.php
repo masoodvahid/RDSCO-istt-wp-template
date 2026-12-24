@@ -36,7 +36,7 @@ add_action(
 			)
 		);
 		add_theme_support( 'editor-styles' );
-		add_editor_style( 'assets/css/content.css' );
+		add_editor_style( array( 'assets/css/content.css', 'assets/css/sections.css' ) );
 		add_post_type_support( 'page', 'excerpt' );
 	}
 );

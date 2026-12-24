@@ -550,3 +550,14 @@
 	font-size: 0.8125rem;
 	text-align: center;
 }
+
+/* گوشی‌های خیلی باریک: دکمه منو از لبه بیرون نزند. */
+@media (max-width: 359px) {
+	.istt-header__inner {
+		gap: 0.5rem;
+	}
+
+	.istt-logo img {
+		height: 36px;
+	}
+}

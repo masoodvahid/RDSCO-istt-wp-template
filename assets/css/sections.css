@@ -1,0 +1,529 @@
+/* بخش‌های آماده صفحه اصلی. هم در صفحه‌های قالب جدید و هم در ویرایشگر بارگذاری می‌شود.
+   نام کلاس‌ها در فیلد «کلاس‌های اضافی CSS» بلوک‌ها نوشته شده است. */
+
+/* سطر کوچک انگلیسی بالای عنوان بخش */
+.istt-eyebrow {
+	margin-block: 0 0.25rem;
+	font-family: ui-monospace, Consolas, Menlo, monospace;
+	line-height: 1.6;
+}
+
+.istt-eyebrow + :is(h2, h3) {
+	margin-block-start: 0;
+}
+
+/* ---------- آمار دور تصویر ---------- */
+.istt-home-stats {
+	display: grid;
+	justify-items: center;
+	align-items: center;
+	gap: 1.5rem;
+	padding-block: 2.5rem 3.5rem;
+}
+
+.istt-home-stats > * {
+	margin-block: 0;
+}
+
+.istt-home-stats > .wp-block-image {
+	width: min(100% - 4rem, 400px);
+}
+
+@media (min-width: 1024px) {
+	.istt-home-stats {
+		padding-block: 3.5rem;
+	}
+
+	.istt-home-stats > * {
+		grid-area: 1 / 1;
+	}
+}
+
+/* ---------- حمایت و خدمات ---------- */
+.istt-home-services {
+	position: relative;
+	padding-block: 3rem;
+	isolation: isolate;
+}
+
+.istt-home-services::before {
+	position: absolute;
+	inset: 0 calc(50% - 50vw);
+	z-index: -1;
+	background: linear-gradient(90deg, #dce9fb, #f7faff 45%, #f7faff 55%, #dce9fb);
+	content: "";
+	mask-image: linear-gradient(transparent, #000 40%, #000 55%, transparent);
+}
+
+.istt-service-cards .wp-block-image {
+	margin: 0;
+	text-align: center;
+}
+
+.istt-service-cards a {
+	display: block;
+	border-radius: 30px;
+}
+
+.istt-service-cards img {
+	display: block;
+	width: min(100%, 195px);
+	margin-inline: auto;
+	transition: translate 0.25s ease;
+}
+
+.istt-service-cards a:hover img {
+	translate: 0 -4px;
+}
+
+.istt-home-services .wp-block-column:has(> .istt-quick-links) {
+	text-align: center;
+}
+
+.istt-home-services .wp-block-column:has(> .istt-quick-links) > :is(h2, h3) {
+	width: fit-content;
+	margin-inline: auto;
+	padding-block-end: 0.35rem;
+	border-block-end: 1px solid;
+	color: var(--wp--preset--color--istt-navy);
+	font-size: 1.25rem;
+	font-weight: 500;
+}
+
+.istt-quick-links {
+	padding: 0;
+	color: var(--wp--preset--color--istt-muted);
+	list-style: none;
+}
+
+.istt-quick-links > li {
+	padding-block: 0.3rem;
+}
+
+.istt-quick-links a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.istt-quick-links a:hover {
+	color: var(--wp--preset--color--istt-teal-dark);
+	text-decoration: underline;
+}
+
+/* ---------- پس‌زمینه نقش لوگو ----------
+   نقش بالا-چپ از تنظیم پس‌زمینه خود گروه می‌آید؛ همان تصویر یک بار دیگر پایین-راست تکرار می‌شود. */
+.istt-home-pattern {
+	position: relative;
+	padding-block: 2.5rem 5rem;
+	isolation: isolate;
+}
+
+.istt-home-pattern::before {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: inherit;
+	background-position: right -20vw bottom 4rem;
+	background-repeat: no-repeat;
+	background-size: 65% auto;
+	content: "";
+}
+
+.istt-home-pattern.istt-home-pattern > * + * {
+	margin-block-start: clamp(3.5rem, 8vw, 7rem);
+}
+
+/* ---------- شبکه‌های تخصصی ----------
+   بدون جاوااسکریپت (و در ویرایشگر) شبکه‌ای از کارت‌های خوانا است؛ sections.js کلاس is-ready را
+   اضافه می‌کند و پنل بازشونده می‌شود. */
+.istt-networks {
+	margin-block-start: 2rem;
+}
+
+.istt-networks > .istt-network > * {
+	margin-block: 0;
+}
+
+.istt-network > .wp-block-image {
+	margin-inline: 0;
+	text-align: center;
+}
+
+.istt-network img {
+	display: block;
+	width: 190px;
+	height: 262px;
+	margin-inline: auto;
+	object-fit: contain;
+}
+
+.istt-network__copy > :last-child {
+	margin-block-end: 0;
+}
+
+.istt-networks.is-ready {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	max-width: 900px;
+	margin-inline: auto;
+}
+
+.istt-networks.is-ready > .istt-network {
+	position: relative;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	gap: clamp(0.75rem, 3vw, 1.5rem);
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0.75rem clamp(0.75rem, 3vw, 1.5rem);
+	border-radius: clamp(20px, 4vw, 34px);
+	background: #ecf8f8;
+	isolation: isolate;
+}
+
+.istt-networks.is-ready > .istt-network::before {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: linear-gradient(110deg, #33f7ef, #181d47 85%);
+	content: "";
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.istt-networks.is-ready > .is-open::before {
+	opacity: 1;
+}
+
+.istt-networks.is-ready .wp-block-image {
+	flex: none;
+}
+
+.istt-networks.is-ready img {
+	width: clamp(78px, 20vw, 132px);
+	height: auto;
+	filter: grayscale(1);
+	transition: filter 0.5s ease;
+}
+
+.istt-networks.is-ready .is-open img {
+	filter: none;
+}
+
+.istt-networks.is-ready .istt-network__copy {
+	flex: 1;
+	min-width: 0;
+}
+
+.istt-networks.is-ready .istt-network__copy > * {
+	margin-block: 0;
+}
+
+.istt-networks.is-ready > :not(.is-open) .istt-network__copy > :not(h2, h3) {
+	display: none;
+}
+
+.istt-networks.is-ready .is-open .istt-network__copy {
+	color: #fff;
+}
+
+.istt-networks.is-ready .is-open .istt-network__copy > * + * {
+	margin-block-start: 0.5rem;
+}
+
+.istt-network__toggle {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	padding: 0;
+	border: 0;
+	border-radius: inherit;
+	background: none;
+	cursor: pointer;
+}
+
+/* پنل باز متن قابل انتخاب دارد؛ دکمه فقط روی تصویر می‌ماند. */
+.is-open > .istt-network__toggle {
+	inset-inline: auto 0;
+	width: clamp(100px, 26vw, 180px);
+	cursor: default;
+}
+
+@media (min-width: 1200px) {
+	.istt-networks.is-ready {
+		flex-direction: row-reverse;
+		max-width: none;
+	}
+
+	.istt-networks.is-ready > .istt-network {
+		flex: 0 0 200px;
+		min-width: 0;
+		height: 310px;
+		padding: 0 5px;
+		overflow: hidden;
+		border-radius: 50px;
+		background: none;
+		transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.istt-networks.is-ready > .is-open {
+		flex-grow: 1;
+	}
+
+	.istt-networks.is-ready > .is-open .wp-block-image {
+		margin-inline-end: 20px;
+	}
+
+	.istt-networks.is-ready img {
+		width: 190px;
+		height: 270px;
+	}
+
+	.istt-networks.is-ready > :not(.is-open) .istt-network__copy {
+		display: none;
+	}
+
+	.istt-networks.is-ready .istt-network__copy {
+		max-width: 17rem;
+		margin-inline: 1.5rem auto;
+	}
+
+	.istt-networks.is-ready .istt-network__copy > :is(h2, h3) {
+		font-size: 1.75rem;
+	}
+
+	.is-open > .istt-network__toggle {
+		width: 230px;
+	}
+}
+
+/* ---------- اخبار ---------- */
+.istt-news-panel {
+	margin-block-start: 2rem;
+	padding: clamp(1rem, 2.5vw, 1.5rem);
+	border: 1px solid #c5e1ff;
+	border-radius: 25px;
+	background: rgb(248 248 248 / 80%);
+}
+
+.istt-news-carousel {
+	position: relative;
+}
+
+.istt-news-carousel > .wp-block-post-template {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	overflow-x: auto;
+	list-style: none;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.istt-news-carousel > .wp-block-post-template > li {
+	flex: 0 0 100%;
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+	scroll-snap-align: start;
+}
+
+.istt-news-carousel .wp-block-columns {
+	margin: 0;
+}
+
+.istt-news-carousel .wp-block-column {
+	align-self: center;
+}
+
+.istt-news-carousel .wp-block-post-featured-image {
+	margin: 0;
+}
+
+.istt-news-carousel .wp-block-post-featured-image img {
+	border-radius: 25px;
+}
+
+.istt-news-carousel .wp-block-column > :not(:first-child) {
+	margin-block: 0.5rem 0;
+}
+
+.istt-news-carousel .istt-pretitle {
+	color: var(--wp--preset--color--istt-muted);
+}
+
+.istt-news-carousel .istt-pretitle:empty {
+	display: none;
+}
+
+.istt-news-carousel .wp-block-post-title {
+	font-size: 1.125rem;
+	line-height: 1.7;
+}
+
+.istt-news-carousel .wp-block-post-excerpt {
+	color: var(--wp--preset--color--istt-muted);
+	font-size: 0.875rem;
+}
+
+.istt-news-carousel .wp-block-post-excerpt p {
+	margin: 0;
+}
+
+.istt-news-carousel__arrow {
+	position: absolute;
+	inset-block-start: calc(50% - 2.75rem);
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--wp--preset--color--istt-teal-dark);
+	cursor: pointer;
+}
+
+.istt-news-carousel__arrow:hover {
+	background: #fff;
+}
+
+.istt-news-carousel__arrow[data-step="-1"] { inset-inline-start: -0.75rem; }
+.istt-news-carousel__arrow[data-step="1"] { inset-inline-end: -0.75rem; }
+
+.istt-news-carousel__dots {
+	display: flex;
+	justify-content: center;
+	margin-block: 0.25rem;
+}
+
+.istt-news-carousel__dots button {
+	width: 24px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	background: radial-gradient(circle, #a9b0b7 5px, transparent 5.5px);
+	cursor: pointer;
+}
+
+.istt-news-carousel__dots button[aria-current="true"] {
+	background-image: radial-gradient(circle, var(--wp--preset--color--istt-teal-dark) 5px, transparent 5.5px);
+}
+
+@media (min-width: 782px) {
+	.istt-news-carousel > .wp-block-post-template > li {
+		padding-inline: 2.25rem;
+	}
+}
+
+@media (max-width: 781px) {
+	.istt-news-carousel .wp-block-columns {
+		gap: 1rem;
+	}
+
+	/* روی موبایل پیکان‌ها کنار نقطه‌ها می‌آیند تا روی متن نیفتند. */
+	.istt-news-carousel__arrow {
+		inset-block: auto -0.375rem;
+	}
+
+	.istt-news-carousel__arrow[data-step="-1"] { inset-inline-start: 0; }
+	.istt-news-carousel__arrow[data-step="1"] { inset-inline-end: 0; }
+}
+
+/* کاشی خبر: تصویر، عنوان روی گرادیان تیره و تاریخ در گوشه بالا */
+.istt-news-tiles {
+	margin-block-start: 1rem;
+}
+
+.istt-news-tiles > .wp-block-post-template {
+	margin: 0;
+	padding: 0;
+	gap: 1rem;
+	list-style: none;
+}
+
+.istt-news-tiles > .wp-block-post-template > li {
+	position: relative;
+	display: grid;
+	grid-template: auto 1fr auto / 1fr auto;
+	min-height: 11rem;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 25px;
+	background: var(--wp--preset--color--istt-ink);
+	color: #fff;
+}
+
+.istt-news-tiles > .wp-block-post-template > li > * {
+	margin: 0;
+}
+
+.istt-news-tiles .wp-block-post-featured-image {
+	position: relative;
+	grid-area: 1 / 1 / -1 / -1;
+}
+
+.istt-news-tiles .wp-block-post-featured-image::after {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(rgb(42 42 42 / 55%), transparent 40%, rgb(42 42 42 / 92%) 85%);
+	content: "";
+	pointer-events: none;
+}
+
+.istt-news-tiles .wp-block-post-date {
+	position: relative;
+	grid-area: 1 / 1 / 2 / -1;
+	justify-self: end;
+	padding: 0.75rem 1.125rem 0;
+	color: #fff;
+	font-size: 0.75rem;
+}
+
+.istt-news-tiles .wp-block-post-title {
+	z-index: 1;
+	grid-area: 3 / 1;
+	padding-block-end: 1rem;
+	padding-inline: 1.125rem 0.5rem;
+	color: #fff;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.istt-news-tiles .wp-block-post-title a:hover {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.istt-news-tiles > .wp-block-post-template > li::after {
+	position: relative;
+	grid-area: 3 / 2;
+	align-self: end;
+	width: 24px;
+	height: 24px;
+	margin-block-end: 1rem;
+	margin-inline-end: 1rem;
+	border-radius: 50%;
+	background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a2a2a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 7-5 5 5 5'/%3E%3C/svg%3E");
+	content: "";
+}
+
+/* کل کاشی قابل کلیک است. */
+.istt-news-tiles .wp-block-post-title a::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.istt-networks.is-ready *,
+	.istt-networks.is-ready > .istt-network,
+	.istt-networks.is-ready > .istt-network::before,
+	.istt-service-cards img {
+		transition: none;
+	}
+}

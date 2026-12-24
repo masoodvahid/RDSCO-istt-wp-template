@@ -32,6 +32,7 @@ $istt_many = count( $istt_slides ) > 1;
 			$istt_tag    = empty( $istt_slide['slider_link'] ) ? 'div' : 'a';
 			$istt_mobile = istt_attachment_id( $istt_slide['slider_image_mobile'] );
 			$istt_srcset = $istt_mobile ? wp_get_attachment_image_url( $istt_mobile, 'large' ) : '';
+			$istt_title  = 0 === $istt_index && ! empty( $attributes['pageTitle'] ) ? 'h1' : 'strong';
 			?>
 			<<?php echo esc_attr( $istt_tag ); ?> class="wp-block-istt-slider__slide"<?php echo 'a' === $istt_tag ? ' href="' . esc_url( $istt_slide['slider_link'] ) . '"' : ''; ?>>
 				<picture>
@@ -52,14 +53,14 @@ $istt_many = count( $istt_slides ) > 1;
 					?>
 				</picture>
 				<?php if ( ! empty( $istt_slide['slider_title'] ) || ! empty( $istt_slide['slider_subtitle'] ) ) : ?>
-					<span class="wp-block-istt-slider__text">
+					<div class="wp-block-istt-slider__text">
 						<?php if ( ! empty( $istt_slide['slider_subtitle'] ) ) : ?>
 							<span class="wp-block-istt-slider__subtitle"><?php echo esc_html( $istt_slide['slider_subtitle'] ); ?></span>
 						<?php endif; ?>
 						<?php if ( ! empty( $istt_slide['slider_title'] ) ) : ?>
-							<strong><?php echo esc_html( $istt_slide['slider_title'] ); ?></strong>
+							<<?php echo esc_attr( $istt_title ); ?> class="wp-block-istt-slider__title"><?php echo esc_html( $istt_slide['slider_title'] ); ?></<?php echo esc_attr( $istt_title ); ?>>
 						<?php endif; ?>
-					</span>
+					</div>
 				<?php endif; ?>
 			</<?php echo esc_attr( $istt_tag ); ?>>
 		<?php endforeach; ?>

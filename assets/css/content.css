@@ -1,0 +1,177 @@
+/* استایل محتوای گوتنبرگ؛ هم در سایت (فقط صفحه‌های قالب جدید) و هم در ویرایشگر. */
+
+body {
+	margin: 0;
+	background: #fff;
+	color: var(--wp--preset--color--istt-ink);
+	font-family: var(--wp--preset--font-family--istt-brand);
+	font-size: 1rem;
+	line-height: 1.9;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+	margin-block: 0 0.75rem;
+	font-weight: 700;
+	line-height: 1.5;
+	text-wrap: balance;
+}
+
+:where(h1) { font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem); font-weight: 900; }
+:where(h2) { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); }
+:where(h3) { font-size: 1.1875rem; }
+:where(h4, h5, h6) { font-size: 1rem; }
+
+:where(a) {
+	color: var(--wp--preset--color--istt-navy);
+	text-underline-offset: 0.3em;
+}
+
+:where(img) {
+	max-width: 100%;
+	height: auto;
+}
+
+.wp-element-button,
+.wp-block-button__link {
+	padding: 0.7em 1.6em;
+	border: 0;
+	border-radius: 10px;
+	background: var(--wp--preset--color--istt-teal-dark);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.6;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.wp-element-button:hover,
+.wp-block-button__link:hover {
+	background: var(--wp--preset--color--istt-navy);
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	border: 1px solid currentColor;
+	background: none;
+	color: var(--wp--preset--color--istt-teal-dark);
+}
+
+/* عنوان بخش با نشان گوشه‌دار، برگرفته از طراحی فعلی سایت */
+.is-style-istt-section {
+	position: relative;
+	padding-inline-start: 1.75rem;
+}
+
+.is-style-istt-section::before {
+	position: absolute;
+	inset-block-start: 0.35em;
+	inset-inline-start: 0;
+	width: 0.7rem;
+	height: 0.7rem;
+	border: solid var(--wp--preset--color--istt-teal);
+	border-width: 0 0 2px;
+	border-inline-start-width: 2px;
+	content: "";
+}
+
+.is-style-istt-card {
+	box-sizing: border-box;
+	height: 100%;
+	padding: 1.5rem;
+	border: 1px solid var(--wp--preset--color--istt-line);
+	border-radius: 16px;
+	background: #fff;
+}
+
+.is-style-istt-card > :last-child {
+	margin-block-end: 0;
+}
+
+.wp-block-group.has-background:not(.alignfull) {
+	border-radius: 16px;
+}
+
+/* فهرست خبر (Query Loop) */
+.wp-block-post-template .is-style-istt-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 0;
+	overflow: hidden;
+}
+
+.wp-block-post-template .is-style-istt-card > * {
+	margin-block: 0;
+}
+
+.wp-block-post-template .is-style-istt-card > :not(.wp-block-post-featured-image) {
+	margin-inline: 1.25rem;
+}
+
+.wp-block-post-template .is-style-istt-card > .wp-block-post-title:first-child {
+	margin-block-start: 1.25rem;
+}
+
+.wp-block-post-template .is-style-istt-card > :last-child {
+	margin-block: auto 1.25rem;
+}
+
+.wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wp-block-post-title a:hover {
+	color: var(--wp--preset--color--istt-teal-dark);
+}
+
+/* پرسش و پاسخ */
+.wp-block-details {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--wp--preset--color--istt-line);
+	border-radius: 12px;
+}
+
+.wp-block-details > summary {
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.wp-block-details[open] > summary {
+	margin-block-end: 0.75rem;
+	color: var(--wp--preset--color--istt-teal-dark);
+}
+
+/* جدول */
+.wp-block-table {
+	overflow-x: auto;
+}
+
+.wp-block-table :where(th, td) {
+	padding: 0.7rem 1rem;
+	border: 1px solid var(--wp--preset--color--istt-line);
+	text-align: start;
+}
+
+.wp-block-table :where(thead) {
+	border: 0;
+	background: var(--wp--preset--color--istt-surface);
+}
+
+.wp-block-quote {
+	margin-inline: 0;
+	padding-inline-start: 1.25rem;
+	border-inline-start: 3px solid var(--wp--preset--color--istt-teal);
+}
+
+.istt-block-empty {
+	padding: 1.5rem;
+	border: 1px dashed var(--wp--preset--color--istt-muted);
+	border-radius: 12px;
+	text-align: center;
+}
+
+:focus-visible {
+	outline: 3px solid var(--wp--preset--color--istt-navy);
+	outline-offset: 2px;
+}

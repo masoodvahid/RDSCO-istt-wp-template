@@ -1,0 +1,67 @@
+.wp-block-istt-slider {
+	position: relative;
+	overflow: hidden;
+	border-radius: 20px;
+}
+
+.wp-block-istt-slider__track {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.wp-block-istt-slider__slide {
+	position: relative;
+	flex: 0 0 100%;
+	scroll-snap-align: start;
+	color: #fff;
+	text-decoration: none;
+}
+
+.wp-block-istt-slider__slide img {
+	display: block;
+	width: 100%;
+	height: clamp(22rem, 48vw, 36rem);
+	object-fit: cover;
+}
+
+.wp-block-istt-slider__text {
+	position: absolute;
+	inset: auto 0 0;
+	padding: 5rem clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem);
+	background: linear-gradient(transparent, rgb(3 20 45 / 80%));
+}
+
+.wp-block-istt-slider__text strong {
+	display: block;
+	max-width: 20ch;
+	font-size: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+	font-weight: 900;
+	line-height: 1.4;
+}
+
+.wp-block-istt-slider__nav {
+	position: absolute;
+	inset-block-end: 1.25rem;
+	inset-inline-end: 1.25rem;
+	display: flex;
+	gap: 0.5rem;
+}
+
+.wp-block-istt-slider__nav[hidden] {
+	display: none;
+}
+
+.wp-block-istt-slider__nav button {
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	color: var(--wp--preset--color--istt-navy);
+	display: grid;
+	place-items: center;
+	padding: 0;
+	cursor: pointer;
+}

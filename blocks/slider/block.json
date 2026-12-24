@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "istt/slider",
+	"title": "اسلایدر شهرک",
+	"category": "widgets",
+	"icon": "slides",
+	"description": "اسلایدهای فعال را از «تنظیمات سایت» می‌خواند.",
+	"textdomain": "istt",
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"attributes": { "align": { "type": "string", "default": "wide" } },
+	"editorScript": "istt-blocks-editor",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

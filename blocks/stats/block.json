@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "istt/stats",
+	"title": "آمار شهرک",
+	"category": "widgets",
+	"icon": "chart-bar",
+	"description": "آمار را از «تنظیمات سایت» می‌خواند.",
+	"textdomain": "istt",
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"attributes": { "align": { "type": "string", "default": "wide" } },
+	"editorScript": "istt-blocks-editor",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

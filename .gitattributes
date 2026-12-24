@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.woff2 binary
+
+# در فایل نصبی قرار نمی‌گیرند
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/README.md export-ignore

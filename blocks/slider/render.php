@@ -8,15 +8,12 @@
 defined( 'ABSPATH' ) || exit;
 
 $istt_slides = array();
-foreach ( (array) istt_field( 'istt_slider', 'option' ) as $istt_row ) {
-	if ( ! is_array( $istt_row ) ) {
-		continue;
-	}
-	$istt_status = $istt_row['slider_status'] ?? '';
-	$istt_status = is_array( $istt_status ) ? ( $istt_status['value'] ?? '' ) : $istt_status;
-	$istt_image  = istt_attachment_id( $istt_row['slider_image'] ?? 0 );
+$istt_off    = array( '0', 'غیرفعال', 'غیر فعال', 'inactive', 'deactive', 'disabled', 'disable', 'false', 'off', 'no' );
+$istt_fields = array( 'slider_image', 'slider_image_mobile', 'slider_title', 'slider_subtitle', 'slider_link', 'slider_status' );
+foreach ( istt_settings_rows( 'istt_slider', $istt_fields ) as $istt_row ) {
+	$istt_image = istt_attachment_id( $istt_row['slider_image'] );
 
-	if ( $istt_image && ! in_array( strtolower( trim( (string) $istt_status ) ), array( '0', 'غیرفعال', 'غیر فعال', 'inactive', 'deactive', 'disabled', 'disable', 'false', 'off', 'no' ), true ) ) {
+	if ( $istt_image && ! in_array( strtolower( trim( (string) $istt_row['slider_status'] ) ), $istt_off, true ) ) {
 		$istt_slides[] = array( 'image' => $istt_image ) + $istt_row;
 	}
 }
@@ -33,7 +30,7 @@ $istt_many = count( $istt_slides ) > 1;
 		<?php
 		foreach ( $istt_slides as $istt_index => $istt_slide ) :
 			$istt_tag    = empty( $istt_slide['slider_link'] ) ? 'div' : 'a';
-			$istt_mobile = istt_attachment_id( $istt_slide['slider_image_mobile'] ?? 0 );
+			$istt_mobile = istt_attachment_id( $istt_slide['slider_image_mobile'] );
 			$istt_srcset = $istt_mobile ? wp_get_attachment_image_url( $istt_mobile, 'large' ) : '';
 			?>
 			<<?php echo esc_attr( $istt_tag ); ?> class="wp-block-istt-slider__slide"<?php echo 'a' === $istt_tag ? ' href="' . esc_url( $istt_slide['slider_link'] ) . '"' : ''; ?>>

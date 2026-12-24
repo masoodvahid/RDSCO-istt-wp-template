@@ -16,6 +16,37 @@ function istt_field( string $name, $post_id = false ) {
 	return function_exists( 'get_field' ) ? get_field( $name, $post_id ) : null;
 }
 
+/**
+ * ردیف‌های یک Repeater از برگه تنظیمات سایت.
+ *
+ * مستقیم از جدول options خوانده می‌شود، نه با get_field: روی سایت اصلی get_field در نمایش
+ * پیش‌نویس برای این فیلدها خالی برمی‌گشت. قالب ذخیره ACF ثابت است: options_{فیلد} تعداد ردیف‌ها و
+ * options_{فیلد}_{ردیف}_{زیرفیلد} مقدار خام (برای تصویر، شناسه پیوست).
+ *
+ * @param string   $repeater نام فیلد Repeater.
+ * @param string[] $fields   نام زیرفیلدها.
+ * @return array<int, array<string, mixed>>
+ */
+function istt_settings_rows( string $repeater, array $fields ): array {
+	$prefix = 'options_' . $repeater;
+	$count  = (int) get_option( $prefix, 0 );
+	$names  = array();
+
+	for ( $i = 0; $i < $count; $i++ ) {
+		foreach ( $fields as $field ) {
+			$names[ $i ][ $field ] = "{$prefix}_{$i}_{$field}";
+		}
+	}
+	if ( ! $names ) {
+		return array();
+	}
+
+	// همه مقدارها با یک کوئری خوانده می‌شوند.
+	wp_prime_option_caches( array_merge( ...array_map( 'array_values', $names ) ) );
+
+	return array_map( fn( $row ) => array_map( fn( $name ) => get_option( $name, '' ), $row ), $names );
+}
+
 /** شناسه پیوست از خروجی ACF؛ فرمت خروجی می‌تواند آرایه، شناسه یا نشانی باشد. */
 function istt_attachment_id( $value ): int {
 	if ( is_array( $value ) ) {

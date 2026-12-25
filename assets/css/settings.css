@@ -1,0 +1,52 @@
+/* صفحه «نمایش ← تنظیمات قالب» در پیشخوان. */
+
+.istt-settings {
+	max-width: 960px;
+}
+
+.istt-settings.has-tabs .istt-settings__tab-title {
+	display: none;
+}
+
+.istt-settings__group {
+	margin-block: 20px;
+	padding: 4px 24px 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.istt-settings__group h3 {
+	margin: 0;
+	padding-block: 14px;
+	border-block-end: 1px solid #f0f0f1;
+}
+
+.istt-settings__toggle {
+	display: block;
+	width: fit-content;
+	margin-block: 4px 8px;
+}
+
+.istt-settings__image img {
+	display: block;
+	box-sizing: border-box;
+	max-width: min(100%, 320px);
+	max-height: 140px;
+	padding: 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.istt-settings__image img[hidden] {
+	display: none;
+}
+
+.istt-settings__image .button-link {
+	margin-inline-start: 10px;
+	line-height: 2.15;
+}
+
+.istt-settings .regular-text {
+	width: min(100%, 36rem);
+}

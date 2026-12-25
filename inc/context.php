@@ -3,7 +3,7 @@
  * تشخیص این‌که درخواست فعلی با قالب جدید نمایش داده شود یا با المنتور.
  *
  * قاعده: تا وقتی المنتور فعال است همه‌چیز المنتوری می‌ماند، مگر برگه یا نوشته‌ای که
- * یکی از قالب‌های ISTT را گرفته یا بخشی که در سفارشی‌سازی به قالب جدید سپرده شده است.
+ * یکی از قالب‌های ISTT را گرفته یا بخشی که در «نمایش ← تنظیمات قالب» به قالب جدید سپرده شده است.
  * با غیرفعال شدن المنتور، کل سایت خودکار با قالب جدید نمایش داده می‌شود.
  *
  * @package ISTT
@@ -39,13 +39,13 @@ function istt_is_native(): bool {
 	} elseif ( is_singular() ) {
 		$id    = (int) get_queried_object_id();
 		$value = '' !== istt_assigned_template( $id )
-			|| ( is_singular( 'post' ) && ! istt_built_with_elementor( $id ) && get_theme_mod( 'istt_native_posts', false ) );
+			|| ( is_singular( 'post' ) && ! istt_built_with_elementor( $id ) && istt_option( 'istt_native_posts' ) );
 	} elseif ( is_search() ) {
-		$value = (bool) get_theme_mod( 'istt_native_search', false );
+		$value = (bool) istt_option( 'istt_native_search' );
 	} elseif ( is_404() ) {
-		$value = (bool) get_theme_mod( 'istt_native_404', false );
+		$value = (bool) istt_option( 'istt_native_404' );
 	} else {
-		$value = (bool) get_theme_mod( 'istt_native_archives', false );
+		$value = (bool) istt_option( 'istt_native_archives' );
 	}
 
 	$value = (bool) apply_filters( 'istt_is_native', $value );

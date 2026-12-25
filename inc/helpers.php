@@ -11,11 +11,6 @@ function istt_fa_digits( string $text ): string {
 	return strtr( $text, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
 }
 
-/** مقدار فیلد ACF؛ اگر ACF فعال نباشد null. */
-function istt_field( string $name, $post_id = false ) {
-	return function_exists( 'get_field' ) ? get_field( $name, $post_id ) : null;
-}
-
 /**
  * ردیف‌های یک Repeater از برگه تنظیمات سایت.
  *

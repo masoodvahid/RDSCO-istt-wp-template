@@ -94,36 +94,60 @@ add_filter(
 );
 
 /**
- * فونت «ابر» تجاری است و در ریپو قرار نمی‌گیرد. اگر فایل آن در رسانه‌های سایت باشد
- * استفاده می‌شود، وگرنه وزیرمتن که همراه قالب است.
+ * فایل‌های یک خانواده فونت که واقعاً در رسانه‌های سایت هستند، به شکل fontFace در theme.json.
+ *
+ * @param string                $family نام خانواده؛ وردپرس نام همه فایل‌های یک خانواده را یکی می‌کند.
+ * @param array<string, string> $files  وزن => مسیر نسبت به پوشه uploads.
+ */
+function istt_font_faces( string $family, array $files ): array {
+	$uploads = wp_get_upload_dir();
+	$faces   = array();
+
+	foreach ( $files as $weight => $file ) {
+		if ( is_readable( $uploads['basedir'] . '/' . $file ) ) {
+			$faces[] = array(
+				'fontFamily'  => $family,
+				'fontWeight'  => (string) $weight,
+				'fontStyle'   => 'normal',
+				'fontDisplay' => 'swap',
+				'src'         => array( $uploads['baseurl'] . '/' . $file ),
+			);
+		}
+	}
+
+	return $faces;
+}
+
+/**
+ * فونت‌های «ابر» و «مدام» تجاری‌اند و در ریپو قرار نمی‌گیرند. اگر فایل آن‌ها در رسانه‌های سایت باشد
+ * استفاده می‌شوند، وگرنه وزیرمتن که همراه قالب است.
  */
 add_filter(
 	'wp_theme_json_data_theme',
 	function ( $theme_json ) {
-		$files   = apply_filters(
-			'istt_brand_font_files',
-			array(
-				'400' => '2026/07/AbarMid-Regular.woff2',
-				'700' => '2026/07/AbarMid-Bold.woff2',
-				'900' => '2026/07/AbarMid-ExtraBold.woff2',
+		$brand   = istt_font_faces(
+			'ISTT Brand',
+			apply_filters(
+				'istt_brand_font_files',
+				array(
+					'400' => '2026/07/AbarMid-Regular.woff2',
+					'700' => '2026/07/AbarMid-Bold.woff2',
+					'900' => '2026/07/AbarMid-ExtraBold.woff2',
+				)
 			)
 		);
-		$uploads = wp_get_upload_dir();
-		$faces   = array();
+		$display = istt_font_faces(
+			'ISTT Display',
+			apply_filters(
+				'istt_display_font_files',
+				array(
+					'400' => '2026/07/Modam-Regular.ttf',
+					'700' => '2026/07/Modam-Bold.ttf',
+				)
+			)
+		);
 
-		foreach ( $files as $weight => $file ) {
-			if ( is_readable( $uploads['basedir'] . '/' . $file ) ) {
-				$faces[] = array(
-					'fontFamily'  => 'ISTT Brand', // وردپرس نام همه فایل‌های یک خانواده را یکی می‌کند.
-					'fontWeight'  => (string) $weight,
-					'fontStyle'   => 'normal',
-					'fontDisplay' => 'swap',
-					'src'         => array( $uploads['baseurl'] . '/' . $file ),
-				);
-			}
-		}
-
-		if ( ! $faces ) {
+		if ( ! $brand && ! $display ) {
 			return $theme_json;
 		}
 
@@ -131,11 +155,21 @@ add_filter(
 		$families = $data['settings']['typography']['fontFamilies'] ?? array();
 		$families = $families['theme'] ?? $families;
 		foreach ( $families as &$family ) {
-			if ( 'istt-brand' === ( $family['slug'] ?? '' ) ) {
-				$family['fontFace'] = $faces;
+			if ( $brand && 'istt-brand' === ( $family['slug'] ?? '' ) ) {
+				$family['fontFace'] = $brand;
 			}
 		}
 		unset( $family );
+
+		// زیرمنوها و عنوان اسلایدر؛ بدون فایل فونت، همان فونت سایت را می‌گیرند.
+		if ( $display ) {
+			$families[] = array(
+				'slug'       => 'istt-display',
+				'name'       => __( 'فونت عنوان (مدام)', 'istt' ),
+				'fontFamily' => '"ISTT Display", "ISTT Brand", Tahoma, sans-serif',
+				'fontFace'   => $display,
+			);
+		}
 
 		return $theme_json->update_with(
 			array(

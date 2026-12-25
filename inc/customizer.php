@@ -12,7 +12,9 @@ function istt_options(): array {
 	return array(
 		'istt_desk_url'     => array( __( 'لینک «میز خدمت»', 'istt' ), 'url', home_url( '/میز-خدمت/' ) ),
 		'istt_contacts_url' => array( __( 'لینک «ارتباط با شهرک»', 'istt' ), 'url', home_url( '/contacts/' ) ),
-		'istt_login_url'    => array( __( 'لینک ورود کاربران', 'istt' ), 'url', '' ),
+		'istt_contact_url'  => array( __( 'لینک «تماس با ما»', 'istt' ), 'url', home_url( '/تماس-با-ما/' ) ),
+		'istt_login_url'    => array( __( 'لینک ورود کاربران', 'istt' ), 'url', '#login-popup' ),
+		'istt_search_url'   => array( __( 'لینک صفحه جستجو (خالی: فرم جستجو داخل هدر باز می‌شود)', 'istt' ), 'url', home_url( '/search/' ) ),
 		'istt_phone'        => array( __( 'تلفن', 'istt' ), 'text', '031-33865355' ),
 		'istt_fax'          => array( __( 'فکس', 'istt' ), 'text', '' ),
 		'istt_postbox'      => array( __( 'صندوق پستی', 'istt' ), 'text', '81748-44686' ),

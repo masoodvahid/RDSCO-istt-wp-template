@@ -61,13 +61,21 @@ function istt_attachment_id( $value ): int {
 
 function istt_icon( string $name ): string {
 	$paths = array(
-		'search'    => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-		'phone'     => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/>',
-		'user'      => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-		'menu'      => '<path d="M4 7h16M4 12h16M4 17h16"/>',
-		'chevron'   => '<path d="m6 9 6 6 6-6"/>',
-		'file'      => '<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7zM14 3v4h4"/>',
+		'menu'  => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+		'close' => '<path d="M6 6l12 12M18 6 6 18"/>',
+		'file'  => '<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7zM14 3v4h4"/>',
 	);
+
+	// آیکون‌های توپر هدر؛ خودشان fill و stroke را تعیین می‌کنند.
+	$solid = array(
+		'phone-solid' => '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',
+		'mail-solid'  => '<path fill-rule="evenodd" d="M9 3h11.5A1.5 1.5 0 0 1 22 4.5v9a1.5 1.5 0 0 1-1.5 1.5H17v-4.5A2.5 2.5 0 0 0 14.5 8h-7V4.5A1.5 1.5 0 0 1 9 3zm8 2.5V8h2.5V5.5z"/><path d="M2 11.2V11a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 15 11v.2l-6.5 4.3zM2 13v6.5A1.5 1.5 0 0 0 3.5 21h10a1.5 1.5 0 0 0 1.5-1.5V13l-6.5 4.3z"/>',
+		'user-solid'  => '<circle cx="12" cy="7.5" r="4.7"/><path d="M3.5 19.5a6 6 0 0 1 6-6h5a6 6 0 0 1 6 6 1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/>',
+		'search-bold' => '<path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm4.9 11.4L20.5 20.5"/>',
+	);
+	if ( isset( $solid[ $name ] ) ) {
+		return '<svg class="istt-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">' . $solid[ $name ] . '</svg>';
+	}
 
 	return isset( $paths[ $name ] )
 		? '<svg class="istt-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>'

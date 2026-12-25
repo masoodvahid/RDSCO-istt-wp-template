@@ -118,6 +118,11 @@
 	isolation: isolate;
 }
 
+/* عرض این بخش هم مثل بقیه صفحه، حتی اگر در محتوا عدد دیگری ثبت شده باشد. */
+.istt .istt-home-pattern.istt-home-pattern > * {
+	max-width: var(--istt-wide);
+}
+
 .istt-home-pattern::before {
 	position: absolute;
 	inset: 0;

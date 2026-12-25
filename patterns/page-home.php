@@ -87,7 +87,7 @@ $istt_news = get_category_by_slug( 'news' );
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"شبکه‌ها و اخبار"},"align":"full","className":"istt-home-pattern","layout":{"type":"constrained","contentSize":"1200px"}} -->
+<!-- wp:group {"metadata":{"name":"شبکه‌ها و اخبار"},"align":"full","className":"istt-home-pattern","layout":{"type":"constrained","contentSize":"1290px"}} -->
 <div class="wp-block-group alignfull istt-home-pattern"><!-- wp:group {"metadata":{"name":"شبکه‌های تخصصی"},"className":"istt-home-networks","layout":{"type":"default"}} -->
 <div class="wp-block-group istt-home-networks"><!-- wp:paragraph {"className":"istt-eyebrow","fontSize":"istt-sm"} -->
 <p class="istt-eyebrow has-istt-sm-font-size">Introduction to Specialized Networks</p>
